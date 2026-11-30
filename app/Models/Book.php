@@ -11,6 +11,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 #[Fillable(['title', 'description', 'year', 'price', 'discount'])]
+
+/**
+ * @property-read bool|null $is_favorite
+ */
 class Book extends Model
 {
     /** @use HasFactory<BookFactory> */

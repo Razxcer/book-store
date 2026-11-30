@@ -27,6 +27,7 @@ class BookResource extends JsonResource
             'discount' => $this->discount,
             'author' => AuthorResource::make($this->whenLoaded('author')),
             'genres' => GenreResource::collection($this->whenLoaded('genres')),
+            'is_favorite' => (bool) ($this->is_favorite ?? false),
             'created_at' => $this->created_at?->toIso8601String(),
         ];
     }
