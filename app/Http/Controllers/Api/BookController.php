@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Filters\BookFilter;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\Book\GetBooksRequest;
 use App\Http\Resources\Api\BookResource;
 use App\Models\Book;
 use App\Repositories\BookRepository;
@@ -21,13 +23,17 @@ class BookController extends Controller
     /**
      * Получить список книг
      *
-     * Выводит список книг
+     * Выводит список книг <br/>
+     * Сортировка по: <b>дате создания, году издания, цене </b> <br/>
+     * Фильтрация по: <b>автору, жанру, году издания, цене</b>
      *
      * @unauthenticated
      */
-    public function index()
+    public function index(GetBooksRequest $request)
     {
-        $books = $this->bookRepository->getPaginated(15);
+        $validated = $request->validated();
+        $filter = new BookFilter($validated);
+        $books = $this->bookRepository->getFiltredPaginated($filter, 15);
 
         return BookResource::collection($books);
     }
