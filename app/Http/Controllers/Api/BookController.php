@@ -31,9 +31,10 @@ class BookController extends Controller
      */
     public function index(GetBooksRequest $request)
     {
+        $user = $request->user('sanctum');
         $validated = $request->validated();
         $filter = new BookFilter($validated);
-        $books = $this->bookRepository->getFiltredPaginated($filter, 15);
+        $books = $this->bookRepository->getFiltredPaginated($filter, $user, 15);
 
         return BookResource::collection($books);
     }
@@ -62,9 +63,10 @@ class BookController extends Controller
      * @unauthenticated
      */
     #[PathParameter('book', example: 1)]
-    public function show(Book $book)
+    public function show(Request $request, Book $book)
     {
-        $book = $this->bookRepository->loadDetails($book);
+        $user = $request->user('sanctum');
+        $book = $this->bookRepository->loadDetails($book, $user);
 
         return BookResource::make($book);
     }

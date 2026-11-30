@@ -11,6 +11,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 #[Fillable(['title', 'description', 'year', 'price', 'discount'])]
+
+/**
+ * @property-read bool|null $is_favorite
+ */
 class Book extends Model
 {
     /** @use HasFactory<BookFactory> */
@@ -24,6 +28,11 @@ class Book extends Model
     public function genres(): BelongsToMany
     {
         return $this->belongsToMany(Genre::class);
+    }
+
+    public function favoritedByUsers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'favorites');
     }
 
     protected function casts(): array
