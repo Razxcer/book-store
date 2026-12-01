@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
+class Review extends Model
+{
+    // Отзыв от пользователя
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class)->withDefault([
+            'id' => null,
+            'first_name' => 'Пользователь',
+            'second_name' => 'удалён',
+        ]);
+    }
+
+    // Отзыв на книгу
+    public function book(): BelongsTo
+    {
+        return $this->belongsTo(Book::class);
+    }
+
+    // Оценки полезности отзыва
+    public function voters(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'review_votes')->withPivot('is_useful');
+    }
+}

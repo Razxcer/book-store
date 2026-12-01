@@ -22,11 +22,13 @@ class Author extends Model implements HasMedia
 
     use InteractsWithMedia;
 
+    // Книги этого автора
     public function books(): HasMany
     {
         return $this->hasMany(Book::class);
     }
 
+    // Поле для аватара
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('avatar')
@@ -41,6 +43,7 @@ class Author extends Model implements HasMedia
         ];
     }
 
+    // Аксессор для полного имени
     protected function fullName(): Attribute
     {
         return Attribute::make(

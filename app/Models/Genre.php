@@ -14,6 +14,7 @@ class Genre extends Model
     /** @use HasFactory<GenreFactory> */
     use HasFactory;
 
+    // Книги под этими жанрами
     public function books(): BelongsToMany
     {
         return $this->belongsToMany(Book::class);
