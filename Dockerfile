@@ -26,7 +26,8 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     pdo_pgsql \
     gd \
     intl \
-    zip
+    zip \
+    exif
 
 # Установка расширения redis через PECL
 RUN pecl install redis && docker-php-ext-enable redis

@@ -25,6 +25,10 @@ class BookResource extends JsonResource
             'year' => $this->year,
             'price' => $this->price,
             'discount' => $this->discount,
+            'covers' => $this->getMedia('covers')->map(fn($media) => [
+                'id' => $media->id,
+                'url' => $media->getUrl(),
+            ]),
             'author' => AuthorResource::make($this->whenLoaded('author')),
             'genres' => GenreResource::collection($this->whenLoaded('genres')),
             'is_favorite' => (bool) ($this->is_favorite ?? false),
