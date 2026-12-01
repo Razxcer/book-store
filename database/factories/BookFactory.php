@@ -38,10 +38,13 @@ class BookFactory extends Factory
                 $book->addMedia($stubPath)
                     ->preservingOriginal()
                     ->toMediaCollection('covers');
+            }
+            if (file_exists($stubPath2)) {
                 $book->addMedia($stubPath2)
                     ->preservingOriginal()
                     ->toMediaCollection('covers');
             }
+
         });
     }
 }
