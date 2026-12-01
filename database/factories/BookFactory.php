@@ -27,4 +27,21 @@ class BookFactory extends Factory
             'author_id' => Author::factory(),
         ];
     }
+
+    public function configure()
+    {
+        return $this->afterCreating(function (Book $book): void {
+            $stubPath = database_path('seeders/stubs/book_placeholder_cover.png');
+            $stubPath2 = database_path('seeders/stubs/book_placeholder_real.png');
+
+            if (file_exists($stubPath)) {
+                $book->addMedia($stubPath)
+                    ->preservingOriginal()
+                    ->toMediaCollection('covers');
+                $book->addMedia($stubPath2)
+                    ->preservingOriginal()
+                    ->toMediaCollection('covers');
+            }
+        });
+    }
 }

@@ -9,16 +9,20 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
 #[Fillable(['title', 'description', 'year', 'price', 'discount'])]
 
 /**
  * @property-read bool|null $is_favorite
  */
-class Book extends Model
+class Book extends Model implements HasMedia
 {
     /** @use HasFactory<BookFactory> */
     use HasFactory;
+
+    use InteractsWithMedia;
 
     public function author(): BelongsTo
     {
@@ -33,6 +37,12 @@ class Book extends Model
     public function favoritedByUsers(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'favorites');
+    }
+
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('covers')
+            ->acceptsMimeTypes(['image/jpg', 'image/png', 'image/webp']);
     }
 
     protected function casts(): array

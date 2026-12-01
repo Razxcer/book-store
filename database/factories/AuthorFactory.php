@@ -27,4 +27,17 @@ class AuthorFactory extends Factory
             'bio' => fake('ru_RU')->paragraph(5),
         ];
     }
+
+    public function configure()
+    {
+        return $this->afterCreating(function (Author $author): void {
+            $stubPath = database_path('seeders/stubs/author_placeholder_avatar.png');
+
+            if (file_exists($stubPath)) {
+                $author->addMedia($stubPath)
+                    ->preservingOriginal()
+                    ->toMediaCollection('avatar');
+            }
+        });
+    }
 }
