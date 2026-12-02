@@ -20,6 +20,7 @@ class ReviewResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'id' => $this->id,
             'comment' => $this->comment,
             'advantages' => $this->advantages,
             'disadvantages' => $this->disadvantages,

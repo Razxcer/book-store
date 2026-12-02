@@ -56,7 +56,7 @@ Route::prefix('v1')->name('v1.')->group(function (): void {
     Route::controller(ReviewController::class)->group(function (): void {
         Route::get('/books/{book}/reviews', 'index');
         Route::post('/books/{book}/reviews', 'store')->middleware('auth:sanctum');
-        Route::post('/reviews/{review}/vote', 'vote');
+        Route::post('/reviews/{review}/vote', 'vote')->middleware('auth:sanctum');
     });
 
 });

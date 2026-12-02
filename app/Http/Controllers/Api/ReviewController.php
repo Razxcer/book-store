@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\DTOs\Api\Reviews\ReviewStoreDTO;
+use App\DTOs\Api\Reviews\ReviewVoteDTO;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Review\GetReviewsRequest;
 use App\Http\Requests\Api\Review\StoreReviewRequest;
+use App\Http\Requests\Api\Review\VoteReviewsRequest;
 use App\Http\Resources\Api\ReviewResource;
 use App\Models\Book;
 use App\Models\Review;
@@ -62,8 +64,25 @@ class ReviewController extends Controller
         return ReviewResource::make($review);
     }
 
-    public function vote(Review $review)
+    /**
+     * Пометка отзыва полезным/безполезным <br/>
+     *
+     * Пометить отзыв пользователем, как полезный или безполезный <br/>
+     *
+     * Принимает обьект vote с значениями up или down
+     */
+    #[PathParameter('review', example: 2)]
+    #[BodyParameter('vote', example: 'up')]
+    public function vote(VoteReviewsRequest $request, Review $review)
     {
-        //
+        $user = $request->user();
+
+        $dto = ReviewVoteDTO::fromRequest($request, $user);
+
+        $this->reviewService->vote($dto, $review);
+
+        return response([
+            'message' => 'Спасибо за оценку!',
+        ]);
     }
 }
