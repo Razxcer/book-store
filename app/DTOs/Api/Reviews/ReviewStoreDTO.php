@@ -30,7 +30,7 @@ final readonly class ReviewStoreDTO
             comment: $validated['comment'],
             advantages: $validated['advantages'] ?? null,
             disadvantages: $validated['disadvantages'] ?? null,
-            isAnonymous: (bool) ($validated['is_anomymous'] ?? false),
+            isAnonymous: (bool) ($validated['is_anonymous'] ?? false),
         );
     }
 }

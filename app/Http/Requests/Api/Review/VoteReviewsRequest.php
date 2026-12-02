@@ -13,7 +13,12 @@ class VoteReviewsRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user() !== null;
+        $review = $this->route('review');
+        $user = $this->user();
+
+        return $user !== null
+        && $review !== null
+        && $user->id !== $review->user_id;
     }
 
     /**
