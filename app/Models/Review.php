@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+/**
+ * @property-read int|string|null $helpfulness
+ */
 #[Fillable(['rating', 'comment', 'advantages', 'disadvantages', 'is_anonymous', 'book_id', 'user_id'])]
 class Review extends Model
 {
@@ -16,7 +19,7 @@ class Review extends Model
         return $this->belongsTo(User::class)->withDefault([
             'id' => null,
             'first_name' => 'Пользователь',
-            'second_name' => 'удалён',
+            'last_name' => 'удалён',
         ]);
     }
 
