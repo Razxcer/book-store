@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
@@ -24,21 +25,31 @@ class Book extends Model implements HasMedia
 
     use InteractsWithMedia;
 
+    // Автор книги
     public function author(): BelongsTo
     {
         return $this->belongsTo(Author::class);
     }
 
+    // Жанры книги
     public function genres(): BelongsToMany
     {
         return $this->belongsToMany(Genre::class);
     }
 
+    // Книга в избранном у пользователей
     public function favoritedByUsers(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'favorites');
     }
 
+    // Отзывы на книгу
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    // Поле для картинок представления книги
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('covers')
@@ -54,6 +65,7 @@ class Book extends Model implements HasMedia
         ];
     }
 
+    // Аксессор для цены после учёта скидки
     protected function finalPrice(): Attribute
     {
         return Attribute::make(
