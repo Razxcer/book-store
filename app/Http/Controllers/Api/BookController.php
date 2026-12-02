@@ -8,14 +8,12 @@ use App\Http\Requests\Api\Book\GetBooksRequest;
 use App\Http\Resources\Api\BookResource;
 use App\Models\Book;
 use App\Repositories\BookRepository;
-use App\Services\BookService;
 use Dedoc\Scramble\Attributes\PathParameter;
 use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
     public function __construct(
-        private readonly BookService $bookService,
         private readonly BookRepository $bookRepository
     ) {
     }
@@ -40,22 +38,6 @@ class BookController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
      * Получить всю инфу про книгу
      *
      * Выводит полную информацию про книгу, её автора и список её жанров
@@ -69,29 +51,5 @@ class BookController extends Controller
         $book = $this->bookRepository->loadDetails($book, $user);
 
         return BookResource::make($book);
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
     }
 }

@@ -13,7 +13,6 @@ use App\Repositories\ReviewRepository;
 use App\Services\ReviewService;
 use Dedoc\Scramble\Attributes\BodyParameter;
 use Dedoc\Scramble\Attributes\PathParameter;
-use Illuminate\Http\Request;
 
 class ReviewController extends Controller
 {
@@ -63,32 +62,8 @@ class ReviewController extends Controller
         return ReviewResource::make($review);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
-
     public function vote(Review $review)
     {
-
+        //
     }
 }
