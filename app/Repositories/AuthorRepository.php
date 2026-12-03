@@ -16,7 +16,7 @@ class AuthorRepository
 
     public function loadDetails(Author $author): Author
     {
-        $result = $author->load(['books', 'media']);
+        $result = $author->load(['books.media', 'media']);
 
         return $result;
     }

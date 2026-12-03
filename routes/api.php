@@ -7,12 +7,7 @@ use App\Http\Controllers\Api\FavoritesController;
 use App\Http\Controllers\Api\GenreController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\ReviewController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
 
 Route::prefix('v1')->name('v1.')->group(function (): void {
 
@@ -30,7 +25,10 @@ Route::prefix('v1')->name('v1.')->group(function (): void {
     });
 
     // Жанры
-    Route::get('/genres', [GenreController::class, 'index']);
+    Route::controller(GenreController::class)->name('genre.')->group(function (): void {
+        Route::get('/genres', 'index')->name('index');
+        Route::get('/genres/{genre:slug}', 'show')->name('show');
+    });
 
     // Авторы
     Route::controller(AuthorController::class)->group(function (): void {

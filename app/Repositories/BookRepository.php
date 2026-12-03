@@ -13,7 +13,7 @@ final readonly class BookRepository
     public function getFiltredPaginated(BookFilter $filter, ?User $user = null, int $perPage = 15): LengthAwarePaginator
     {
         $query = Book::query()
-            ->with(['author', 'genres', 'media'])
+            ->with(['author.media', 'genres', 'media'])
             ->when($user !== null, function (Builder $q) use ($user) {
                 $q->withExists([
                     'favoritedByUsers as is_favorite' => fn(Builder $q) => $q->where('users.id', $user->id),
@@ -25,7 +25,7 @@ final readonly class BookRepository
 
     public function loadDetails(Book $book, ?User $user = null): Book
     {
-        $book->load(['author', 'genres', 'media']);
+        $book->load(['author.media', 'genres', 'media']);
 
         if ($user !== null) {
             $book->loadExists(['favoritedByUsers as is_favorite' => fn(Builder $q) => $q->where('users.id', $user->id)]);

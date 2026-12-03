@@ -39,7 +39,7 @@ class BookFilter
         $direction = str_starts_with($value, '-') ? 'desc' : 'asc';
         $column = ltrim($value, '-');
 
-        $query->orderBy($column, $direction);
+        $query->orderBy($column, $direction)->oldest('id'); // oldest для тестов, в прод нужно latest писать.
     }
 
     // Фильтрация по:

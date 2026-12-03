@@ -16,7 +16,7 @@ class AuthTokenResource extends JsonResource
     {
         return [
             'access_token' => $this->resource['token'],
-            'token_tipe' => 'Bearer',
+            'token_type' => 'Bearer',
             'user' => new UserResource($this->resource['user']),
         ];
 

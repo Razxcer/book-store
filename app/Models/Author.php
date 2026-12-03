@@ -39,7 +39,7 @@ class Author extends Model implements HasMedia
     protected function casts(): array
     {
         return [
-            'brith_date' => 'date',
+            'birth_date' => 'date',
         ];
     }
 
