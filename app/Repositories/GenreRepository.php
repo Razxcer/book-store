@@ -11,4 +11,9 @@ final readonly class GenreRepository
     {
         return Genre::query()->withCount('books')->orderBy('name')->get();
     }
+
+    public function showWithBooksCount(Genre $genre): Genre
+    {
+        return $genre->loadCount('books');
+    }
 }

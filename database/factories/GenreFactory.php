@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Genre;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
  * @extends Factory<Genre>
@@ -28,14 +29,13 @@ class GenreFactory extends Factory
             'Исторический роман',
             'Научпоп',
             'Психология',
-            'Биография',
-            'Поэзия',
-            'Ужасы',
-            'Бизнес-литература',
         ];
 
+        $name = fake('ru_RU')->unique()->randomElement($genres);
+
         return [
-            'name' => fake('ru_RU')->unique()->randomElement($genres),
+            'name' => $name,
+            'slug' => Str::slug($name),
         ];
     }
 }
