@@ -10,7 +10,7 @@ class FavoriteRepository
     public function getPaginated(User $user, int $perPage = 15): LengthAwarePaginator
     {
         return $user->favoriteBooks()
-            ->with(['author', 'genres', 'media'])
+            ->with(['author.media', 'genres', 'media'])
             ->paginate($perPage);
     }
 }
