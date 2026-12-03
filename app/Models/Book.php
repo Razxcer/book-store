@@ -17,6 +17,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 
 /**
  * @property-read bool|null $is_favorite
+ * @property-read float $final_price
  */
 class Book extends Model implements HasMedia
 {
@@ -66,6 +67,9 @@ class Book extends Model implements HasMedia
     }
 
     // Аксессор для цены после учёта скидки
+    /**
+     * @return Attribute<float, never>
+     */
     protected function finalPrice(): Attribute
     {
         return Attribute::make(
