@@ -27,7 +27,8 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     gd \
     intl \
     zip \
-    exif
+    exif \
+    bcmath
 
 # Установка расширения redis через PECL
 RUN pecl install redis && docker-php-ext-enable redis
