@@ -18,8 +18,7 @@ class Review extends Model
     {
         return $this->belongsTo(User::class)->withDefault([
             'id' => null,
-            'first_name' => 'Пользователь',
-            'last_name' => 'удалён',
+            'first_name' => __('messages.deleted_user'),
         ]);
     }
 

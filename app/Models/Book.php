@@ -54,7 +54,7 @@ class Book extends Model implements HasMedia
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('covers')
-            ->acceptsMimeTypes(['image/jpg', 'image/png', 'image/webp']);
+            ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
     }
 
     protected function casts(): array
