@@ -37,7 +37,7 @@ class FavoritesController extends Controller
         $this->favoriteService->addToFavorite($user, $book);
 
         return response()->json([
-            'message' => 'Успешно добавленно в избранное',
+            'message' => __('messages.add_favorites'),
         ]);
     }
 
@@ -50,7 +50,7 @@ class FavoritesController extends Controller
         $this->favoriteService->removeFromFavorite($user, $book);
 
         return response()->json([
-            'message' => 'Успешно удалено из избранного',
+            'message' => __('messages.delete_favorites'),
         ]);
     }
 
@@ -63,7 +63,7 @@ class FavoritesController extends Controller
         $this->favoriteService->clearFavorites($user);
 
         return response()->json([
-            'message' => 'Успешно, список избранного пуст',
+            'message' => __('messages.clear_favorites'),
         ]);
     }
 }

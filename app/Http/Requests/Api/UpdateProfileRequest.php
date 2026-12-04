@@ -78,11 +78,11 @@ class UpdateProfileRequest extends FormRequest
                 if (blank($email) && blank($phone)) {
                     $validator->errors()->add(
                         'email',
-                        'Хотя бы 1 контакт должен быть указан'
+                        __('messages.contact_required')
                     );
                     $validator->errors()->add(
                         'phone',
-                        'Хотя бы 1 контакт должен быть указан'
+                        __('messages.contact_required')
                     );
                 }
             },

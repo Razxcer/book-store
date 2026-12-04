@@ -29,7 +29,7 @@ class AuthController extends Controller
         $this->authService->sendCode((string) $request->validated('contact'));
 
         return response()->json([
-            'message' => 'Код подтверждения отправлен.',
+            'message' => __('messages.code_sent'),
         ]);
     }
 
@@ -63,7 +63,7 @@ class AuthController extends Controller
         $this->authService->logout($user);
 
         return response()->json([
-            'message' => 'Вы успешно вышли из аккаунта.',
+            'message' => __('messages.logged_out'),
         ]);
     }
 }

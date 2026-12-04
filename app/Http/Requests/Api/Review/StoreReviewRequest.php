@@ -68,7 +68,7 @@ class StoreReviewRequest extends FormRequest
                 if ($alreadyReviewd) {
                     $validator->errors()->add(
                         'book_id',
-                        'Вы уже оставляли отзыв на эту книгу.'
+                        __('messages.already_reviewed')
                     );
                 }
             },

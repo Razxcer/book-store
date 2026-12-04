@@ -82,7 +82,7 @@ class ReviewController extends Controller
         $this->reviewService->vote($dto, $review);
 
         return response([
-            'message' => 'Спасибо за оценку!',
+            'message' => __('messages.vote_review'),
         ]);
     }
 }

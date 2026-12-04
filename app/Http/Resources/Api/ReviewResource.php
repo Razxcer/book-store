@@ -36,8 +36,7 @@ class ReviewResource extends JsonResource
     {
         if ($this->is_anonymous) {
             $anonymousUser = new User([
-                'first_name' => 'Анонимный',
-                'last_name' => 'пользователь',
+                'first_name' => __('messages.anonymous_user'),
             ]);
 
             $anonymousUser->id = null;
