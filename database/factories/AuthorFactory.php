@@ -28,7 +28,7 @@ class AuthorFactory extends Factory
         ];
     }
 
-    public function configure()
+    public function withAvatar()
     {
         return $this->afterCreating(function (Author $author): void {
             $stubPath = database_path('seeders/stubs/author_placeholder_avatar.png');

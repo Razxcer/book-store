@@ -28,7 +28,7 @@ class BookFactory extends Factory
         ];
     }
 
-    public function configure()
+    public function withCovers()
     {
         return $this->afterCreating(function (Book $book): void {
             $stubPath = database_path('seeders/stubs/book_placeholder_cover.png');
