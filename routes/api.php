@@ -13,7 +13,7 @@ Route::prefix('v1')->name('v1.')->group(function (): void {
 
     // Авторизация
     Route::prefix('auth')->name('auth.')->controller(AuthController::class)->group(function (): void {
-        Route::post('/send-code', 'sendCode')->name('send-code');
+        Route::post('/send-code', 'sendCode')->middleware('throttle:send-code')->name('send-code');
         Route::post('/verify-code', 'verifyCode')->name('verify-code');
         Route::post('/logout', 'logout')->middleware('auth:sanctum')->name('logout');
     });
