@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\Mail;
 
 class EmailCodeSender implements CodeSenderInterface
 {
-    public function send(string $recipient, string $code): void  {
+    public function send(string $recipient, string $code): void
+    {
         Mail::to($recipient)->send(new VerificationCodeMail($code));
     }
 }
