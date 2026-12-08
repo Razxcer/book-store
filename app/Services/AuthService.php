@@ -16,6 +16,7 @@ class AuthService
         $code = (string) random_int(1000, 9999);
 
         Cache::put($this->getCacheKey($contact), $code, now()->addMinutes(self::CODE_TTL_MINUTES));
+        Cache::forget($this->getAttemptsKey($contact));
 
         $contactType = filter_var($contact, FILTER_VALIDATE_EMAIL) ? 'email' : 'phone';
 
@@ -27,14 +28,30 @@ class AuthService
     {
         $cacheKey = $this->getCacheKey($contact);
         $cachedCode = Cache::get($cacheKey);
+        $attemptsKey = $this->getAttemptsKey($contact);
+        $attempts = Cache::get($attemptsKey);
 
-        if ($cachedCode === null || $cachedCode != $code) {
+        if ($cachedCode === null) {
             throw ValidationException::withMessages([
-                'code' => ['Введён неверный или истёкший код подтверждения'],
+                'code' => ['Введён истёкший код подтверждения'],
             ]);
         }
+        if ($cachedCode != $code) {
+            if ($attemptsKey === null) {
+                Cache::put($attemptsKey, 1);
+            } else {
+                $attempts += 1;
+                $attempts >= 5
+                ? Cache::deleteMultiple([$cacheKey, $attemptsKey])
+                : Cache::put($attemptsKey, $attempts);
+            }
+            throw ValidationException::withMessages([
+                'code' => ['Введён неверный код подтверждения'],
+            ]);
 
-        Cache::forget($cacheKey);
+        }
+
+        Cache::deleteMultiple([$cacheKey, $attemptsKey]);
 
         $field = filter_var($contact, FILTER_VALIDATE_EMAIL) !== false ? 'email' : 'phone';
 
@@ -63,6 +80,11 @@ class AuthService
 
     private function getCacheKey(string $contact): string
     {
-        return "auth_opt:{$contact}";
+        return "auth_otp:{$contact}";
+    }
+
+    private function getAttemptsKey(string $contact): string
+    {
+        return "auth_otp_attempts:{$contact}";
     }
 }
