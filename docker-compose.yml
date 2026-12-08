@@ -52,6 +52,24 @@ services:
         networks:
             - bookstore_net
 
+    worker:
+        build:
+            context: .
+            dockerfile: Dockerfile
+            args:
+                UID: ${UID:-1000}
+                GID: ${GID:-1000}
+        container_name: bookstore_worker
+        restart: unless-stopped
+        command: php artisan queue:work --tries=3
+        volumes:
+            - ./:/var/www
+        depends_on:
+            - postgres
+            - redis
+        networks:
+            - bookstore_net
+
 networks:
     bookstore_net:
         driver: bridge
