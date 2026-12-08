@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\PersonalAccessToken;
 
@@ -18,7 +17,10 @@ class AuthService
 
         Cache::put($this->getCacheKey($contact), $code, now()->addMinutes(self::CODE_TTL_MINUTES));
 
-        Log::info("Код подтверждение для {$contact} - {$code}");
+        $contactType = filter_var($contact, FILTER_VALIDATE_EMAIL) ? 'email' : 'phone';
+
+        $sender = app("code.sender.{$contactType}");
+        $sender->send($contact, $code);
     }
 
     public function verifyCode(string $contact, string $code): array
