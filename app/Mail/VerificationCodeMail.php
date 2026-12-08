@@ -20,6 +20,7 @@ class VerificationCodeMail extends Mailable implements ShouldQueue
     public function __construct(
         public readonly string $code
     ) {
+        $this->onQueue('high');
     }
 
     /**
