@@ -61,7 +61,7 @@ services:
                 GID: ${GID:-1000}
         container_name: bookstore_worker
         restart: unless-stopped
-        command: php artisan queue:work --tries=3
+        command: php artisan horizon
         volumes:
             - ./:/var/www
         depends_on:

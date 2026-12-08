@@ -19,7 +19,7 @@ RUN apt-get update && apt-get install -y \
     unzip \
     && rm -rf /var/lib/apt/lists/*
 
-# Настройка и установка PHP-расширений (pdo, pdo_pgsql, gd, intl, zip)
+# Настройка и установка PHP-расширений
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j$(nproc) \
     pdo \
@@ -28,7 +28,9 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     intl \
     zip \
     exif \
-    bcmath
+    bcmath \
+    pcntl \
+    posix
 
 # Установка расширения redis через PECL
 RUN pecl install redis && docker-php-ext-enable redis
