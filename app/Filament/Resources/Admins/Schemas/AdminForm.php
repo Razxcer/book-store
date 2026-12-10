@@ -30,7 +30,8 @@ class AdminForm
                     ->required(fn(string $operation): bool => $operation === 'create')
                     ->dehydrated(fn(?string $state): bool => filled($state))
                     ->dehydrateStateUsing(fn(string $state): string => Hash::make($state))
-                    ->minLength(8),
+                    ->minLength(8)
+                    ->maxLength(255),
             ]);
     }
 }
