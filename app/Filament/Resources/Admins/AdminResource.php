@@ -18,6 +18,12 @@ class AdminResource extends Resource
 {
     protected static ?string $model = Admin::class;
 
+    protected static ?string $navigationLabel = 'Администраторы';
+
+    protected static ?string $modelLabel = 'Администратор';
+
+    protected static ?string $pluralModelLabel = 'Администраторы';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema
