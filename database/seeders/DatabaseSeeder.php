@@ -140,5 +140,7 @@ class DatabaseSeeder extends Seeder
         if ($votesBatch !== []) {
             DB::table('review_votes')->insert($votesBatch);
         }
+
+        $this->call(AdminSeeder::class);
     }
 }
