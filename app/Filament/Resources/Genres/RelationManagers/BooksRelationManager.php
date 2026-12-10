@@ -20,6 +20,12 @@ class BooksRelationManager extends RelationManager
 {
     protected static string $relationship = 'books';
 
+    protected static ?string $navigationLabel = 'Книги';
+
+    protected static ?string $modelLabel = 'Книга';
+
+    protected static ?string $pluralModelLabel = 'Книги';
+
     public function form(Schema $schema): Schema
     {
         return $schema
