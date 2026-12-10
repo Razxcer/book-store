@@ -35,6 +35,7 @@ REST API бэкенд для интернет-магазина книг на б�
 * **API документация (Scramble):** `http://localhost/docs/api`
 * **Мониторинг очередей (Horizon):** `http://localhost/horizon`
 * **Панель отладки (Telescope):** `http://localhost/telescope`
+* **Панель администратора (Filament):** `http://localhost/admin`
 
 ### Проверка качества кода и тесты
 
