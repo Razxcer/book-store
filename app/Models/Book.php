@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
-#[Fillable(['title', 'description', 'year', 'price', 'discount'])]
+#[Fillable(['author_id', 'title', 'description', 'year', 'price', 'discount'])]
 
 /**
  * @property-read bool|null $is_favorite

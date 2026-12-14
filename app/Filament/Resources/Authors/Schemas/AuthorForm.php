@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Authors\Schemas;
 
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -36,6 +37,13 @@ class AuthorForm
                 Textarea::make('bio')
                     ->label('Биография')
                     ->columnSpanFull(),
+
+                SpatieMediaLibraryFileUpload::make('avatar')
+                    ->label('Аватар')
+                    ->collection('avatar')
+                    ->image()
+                    ->avatar()
+                    ->maxSize(2048),
             ]);
     }
 }
