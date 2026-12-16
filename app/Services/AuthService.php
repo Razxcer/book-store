@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\User;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\PersonalAccessToken;
@@ -36,6 +37,7 @@ class AuthService
                 'code' => ['Введён истёкший код подтверждения'],
             ]);
         }
+
         if ($cachedCode != $code) {
             if ($attemptsKey === null) {
                 Cache::put($attemptsKey, 1);
@@ -45,6 +47,7 @@ class AuthService
                 ? Cache::deleteMultiple([$cacheKey, $attemptsKey])
                 : Cache::put($attemptsKey, $attempts);
             }
+
             throw ValidationException::withMessages([
                 'code' => ['Введён неверный код подтверждения'],
             ]);
@@ -61,6 +64,8 @@ class AuthService
         );
 
         $token = $user->createToken('auth-token')->plainTextToken;
+
+        event(new Login('sanctum', $user, false));
 
         return [
             'token' => $token,
