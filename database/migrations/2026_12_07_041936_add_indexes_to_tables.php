@@ -37,7 +37,7 @@ return new class extends Migration {
     public function down(): void
     {
         Schema::table('books', function (Blueprint $table) {
-            $table->dropindex('author_id');
+            $table->dropindex(['author_id']);
             $table->dropindex('price');
             $table->dropindex('year');
             $table->dropindex(['created_at', 'id']);
