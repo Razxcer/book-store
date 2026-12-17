@@ -21,7 +21,7 @@ class AuthorForm
                     ->maxLength(255),
 
                 TextInput::make('second_name')
-                    ->label('Фаммилия')
+                    ->label('Фамилия')
                     ->required()
                     ->string()
                     ->maxLength(255),
@@ -42,6 +42,7 @@ class AuthorForm
                     ->label('Аватар')
                     ->collection('avatar')
                     ->image()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                     ->avatar()
                     ->maxSize(2048),
             ]);

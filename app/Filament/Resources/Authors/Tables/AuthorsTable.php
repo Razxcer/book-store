@@ -11,6 +11,7 @@ use Filament\Notifications\Notification;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Collection;
 
 class AuthorsTable
 {
@@ -23,7 +24,10 @@ class AuthorsTable
                     ->collection('avatar'),
 
                 TextColumn::make('full_name')
-                    ->label('ФИО')
+                    ->label('ФИО'),
+
+                TextColumn::make('second_name')
+                    ->label('Фамилия')
                     ->searchable()
                     ->sortable(),
 
@@ -48,7 +52,7 @@ class AuthorsTable
                             Notification::make()
                                 ->danger()
                                 ->title('Удаление невозможно')
-                                ->body('Невозможно удалить автора у которого есть книги')
+                                ->body('Невозможно удалить автора, у которого есть книги')
                                 ->send();
 
                             $action->cancel();
@@ -57,12 +61,17 @@ class AuthorsTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make()->before(function (DeleteAction $action, Author $author): void {
-                        if ($author->books()->exists()) {
+                    DeleteBulkAction::make()->before(function (DeleteBulkAction $action, Collection $records): void {
+                        $hasBooks = Author::query()
+                            ->whereKey($records->modelKeys())
+                            ->whereHas('books')
+                            ->exists();
+
+                        if ($hasBooks) {
                             Notification::make()
                                 ->danger()
                                 ->title('Удаление невозможно')
-                                ->body('Невозможно удалить автора у которого есть книги')
+                                ->body('Среди выбранных авторов есть те, к которым привязаны книги. Сначала отвяжите книги.')
                                 ->send();
 
                             $action->cancel();

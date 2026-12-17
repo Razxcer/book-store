@@ -15,7 +15,7 @@ class GenreForm
             ->components([
                 TextInput::make('name')
                     ->label('Название')
-                    ->unique()
+                    ->unique(ignoreRecord: true)
                     ->required()
                     ->maxLength(255)
                     ->live(onBlur: true)

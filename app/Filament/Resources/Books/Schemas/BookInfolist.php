@@ -22,7 +22,15 @@ class BookInfolist
 
                 TextEntry::make('reviews_avg_rating')
                     ->label('Средний рейтинг')
-                    ->state(fn($record) => number_format((float) $record->reviews()->avg('rating'), 1) . ' / 5'),
+                    ->state(function ($record) {
+                        $avg = $record->reviews()->avg('rating');
+
+                        if ($avg === null) {
+                            return 'Нет отзывов';
+                        }
+
+                        return number_format((float) $avg, 1) . '/5';
+                    }),
 
                 TextEntry::make('genres.name')
                     ->label('Жанры')
