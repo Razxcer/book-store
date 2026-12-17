@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api\Auth;
 
+use App\Support\ContactNormalizer;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -45,14 +46,10 @@ class SendCodeRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $contact = trim((string) $this->input('contact'));
-
-        if (str_contains($contact, '@')) {
-            mb_strtolower($contact);
-        } else {
-            $contact = preg_replace('/[^\d+]/', '', $contact);
+        if ($this->has('contact') && is_string($this->input('contact'))) {
+            $this->merge([
+                'contact' => ContactNormalizer::contact($this->input('contact')),
+            ]);
         }
-
-        $this->merge(['contact' => $contact]);
     }
 }

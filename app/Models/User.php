@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Observers\AuditObserver;
+use App\Support\ContactNormalizer;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -60,13 +61,18 @@ class User extends Authenticatable
         ];
     }
 
-    // Мутатор для email (на всякий случай)
+    // Мутаторы
     protected function email(): Attribute
     {
         return Attribute::make(
-            set: fn(?string $value): ?string => $value !== null && trim($value) !== ''
-            ? mb_strtolower(trim($value))
-            : null
+            set: fn(?string $value): ?string => ContactNormalizer::email($value),
+        );
+    }
+
+    protected function phone(): Attribute
+    {
+        return Attribute::make(
+            set: fn(?string $value): ?string => ContactNormalizer::phone($value),
         );
     }
 }

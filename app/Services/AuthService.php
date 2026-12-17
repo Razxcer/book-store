@@ -39,13 +39,13 @@ class AuthService
         }
 
         if ($cachedCode != $code) {
-            if ($attemptsKey === null) {
-                Cache::put($attemptsKey, 1);
+            if ($attempts === null) {
+                Cache::put($attemptsKey, 1, now()->addMinutes(self::CODE_TTL_MINUTES));
             } else {
                 $attempts += 1;
                 $attempts >= 5
                 ? Cache::deleteMultiple([$cacheKey, $attemptsKey])
-                : Cache::put($attemptsKey, $attempts);
+                : Cache::put($attemptsKey, $attempts, now()->addMinutes(self::CODE_TTL_MINUTES));
             }
 
             throw ValidationException::withMessages([

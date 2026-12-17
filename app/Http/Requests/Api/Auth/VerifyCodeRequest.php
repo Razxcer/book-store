@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api\Auth;
 
+use App\Support\ContactNormalizer;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 class VerifyCodeRequest extends SendCodeRequest
@@ -30,5 +31,14 @@ class VerifyCodeRequest extends SendCodeRequest
              */
             'code' => ['required', 'string', 'size:4'],
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('contact') && is_string($this->input('contact'))) {
+            $this->merge([
+                'contact' => ContactNormalizer::contact($this->input('contact')),
+            ]);
+        }
     }
 }

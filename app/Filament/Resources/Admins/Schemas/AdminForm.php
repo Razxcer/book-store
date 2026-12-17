@@ -19,6 +19,7 @@ class AdminForm
 
                 TextInput::make('email')
                     ->label('Email')
+                    ->email()
                     ->required()
                     ->unique(ignoreRecord: true)
                     ->maxLength(255),

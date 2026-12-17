@@ -2,8 +2,6 @@
 
 namespace App\Filament\Resources\Books\RelationManagers;
 
-use Filament\Actions\AssociateAction;
-use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Forms\Components\TextInput;
@@ -21,6 +19,11 @@ class ReviewsRelationManager extends RelationManager
     protected static ?string $modelLabel = 'Отзыв';
 
     protected static ?string $pluralModelLabel = 'Отзывы';
+
+    public function isReadOnly(): bool
+    {
+        return false;
+    }
 
     public function form(Schema $schema): Schema
     {
@@ -55,15 +58,14 @@ class ReviewsRelationManager extends RelationManager
 
                 TextColumn::make('user.last_name')
                     ->label('Автор')
-                    ->formatStateUsing(fn($record) => "{$record->user->last_name} {$record->user->first_name}")
+                    ->state(fn($record) => "{$record->user->last_name} {$record->user->first_name}")
                     ->searchable(),
             ])
             ->filters([
                 //
             ])
             ->headerActions([
-                CreateAction::make(),
-                AssociateAction::make(),
+                //
             ])
             ->recordActions([
                 DeleteAction::make(),

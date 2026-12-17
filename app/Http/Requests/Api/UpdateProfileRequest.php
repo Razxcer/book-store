@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+use App\Support\ContactNormalizer;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -19,18 +20,13 @@ class UpdateProfileRequest extends FormRequest
     }
 
     #[Override]
-    protected function prepareForValidation()
+    protected function prepareForValidation(): void
     {
-        $data = [];
-
-        if ($this->has('email') && $this->input('email') !== null) {
-            $data['email'] = mb_strtolower(trim((string) $this->input('email')));
+        if ($this->has('contact') && is_string($this->input('contact'))) {
+            $this->merge([
+                'contact' => ContactNormalizer::contact($this->input('contact')),
+            ]);
         }
-        if ($this->has('phone') && $this->input('phone') !== null) {
-            $data['phone'] = preg_replace('/[^\d+]/', '', (string) $this->input('phone'));
-        }
-
-        $this->merge($data);
     }
 
     /**

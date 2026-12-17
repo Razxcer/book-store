@@ -44,18 +44,20 @@ class BookForm
 
                 TextInput::make('discount')
                     ->label('Скидка (%)')
-                    ->numeric()
+                    ->integer()
                     ->minValue(0)
                     ->maxValue(100)
                     ->default(0),
 
                 TextInput::make('year')
                     ->label('Год издания')
-                    ->numeric()
+                    ->required()
+                    ->integer()
                     ->minValue(1000)
                     ->maxValue((int) date('Y')),
 
                 Textarea::make('description')
+                    ->required()
                     ->label('Описание')
                     ->rows(5)
                     ->columnSpanFull(),
@@ -63,7 +65,9 @@ class BookForm
                 SpatieMediaLibraryFileUpload::make('covers')
                     ->label('Обложки')
                     ->collection('covers')
+                    ->maxSize(2048)
                     ->image()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                     ->multiple()
                     ->reorderable()
                     ->maxFiles(5)

@@ -15,11 +15,12 @@ class GenreForm
             ->components([
                 TextInput::make('name')
                     ->label('Название')
+                    ->unique(ignoreRecord: true)
                     ->required()
                     ->maxLength(255)
                     ->live(onBlur: true)
                     ->afterStateUpdated(function (string $operation, ?string $state, Set $set) {
-                        if ($operation === 'create' && filled($state)) {
+                        if (filled($state)) {
                             $set('slug', Str::slug($state));
                         }
                     }),

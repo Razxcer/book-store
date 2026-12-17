@@ -49,9 +49,7 @@ class BooksTable
 
                 TextColumn::make('final_price')
                     ->label('Цена со скидкой')
-                    ->money('RUB', locale: 'ru')
-                    ->searchable()
-                    ->sortable(),
+                    ->money('RUB', locale: 'ru'),
 
                 TextColumn::make('discount')
                     ->label('Скидка (%)')
