@@ -8,6 +8,7 @@ use App\Http\Requests\Api\Book\GetBooksRequest;
 use App\Http\Resources\Api\BookResource;
 use App\Models\Book;
 use App\Repositories\BookRepository;
+use App\Services\BookFacetService;
 use Dedoc\Scramble\Attributes\PathParameter;
 use Illuminate\Http\Request;
 
@@ -35,6 +36,20 @@ class BookController extends Controller
         $books = $this->bookRepository->getFiltredPaginated($filter, $user, 15);
 
         return BookResource::collection($books);
+    }
+
+    /**
+     * Фильтры для книг
+     *
+     * Выводит значения фильтров
+     *
+     * @unauthenticated
+     */
+    public function filters(GetBooksRequest $request, BookFacetService $facetService)
+    {
+        return response()->json([
+            'data' => $facetService->getFacets($request->validated()),
+        ]);
     }
 
     /**

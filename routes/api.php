@@ -39,6 +39,7 @@ Route::prefix('v1')->name('v1.')->group(function (): void {
     // Книги
     Route::controller(BookController::class)->group(function (): void {
         Route::get('/books', 'index');
+        Route::get('/books/filters', 'filters');
         Route::get('/books/{book}', 'show');
     });
 
