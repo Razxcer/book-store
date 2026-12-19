@@ -20,7 +20,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @property-read float $final_price
  */
 #[ObservedBy(AuditObserver::class)]
-#[Fillable(['author_id', 'title', 'description', 'year', 'price', 'discount'])]
+#[Fillable(['author_id', 'publisher_id', 'title', 'description', 'year', 'price', 'discount', 'cover_type', 'language', 'age_rating'])]
 class Book extends Model implements HasMedia
 {
     /** @use HasFactory<BookFactory> */
@@ -32,6 +32,15 @@ class Book extends Model implements HasMedia
     public function author(): BelongsTo
     {
         return $this->belongsTo(Author::class);
+    }
+
+    // Издательство книги
+    public function publisher(): BelongsTo
+    {
+        return $this->belongsTo(Publisher::class)->withDefault([
+            'id' => null,
+            'name' => __('messages.without_publisher'),
+        ]);
     }
 
     // Жанры книги

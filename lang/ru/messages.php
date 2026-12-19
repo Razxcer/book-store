@@ -11,4 +11,5 @@ return [
     'vote_review' => 'Спасибо за оценку!',
     'anonymous_user' => 'Анонимный покупатель',
     'deleted_user' => 'Пользователь удалён',
+    'without_publisher' => 'Без издательства',
 ];

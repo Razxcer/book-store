@@ -12,10 +12,10 @@ class BookFilter
     ) {
     }
 
-    public function apply(Builder $query): Builder
+    public function apply(Builder $query, array $except = []): Builder
     {
         foreach ($this->filters as $key => $value) {
-            if ($value === null || $value === '') {
+            if (in_array($key, $except, true) || $value === null || $value === '') {
                 continue;
             }
 
@@ -26,8 +26,8 @@ class BookFilter
             }
         }
 
-        if (empty($this->filters['sort'])) {
-            $query->latest('created_at')->latest('id');
+        if (!in_array('sort', $except) && empty($this->filters['sort'])) {
+            $query->latest('books.created_at')->latest('books.id');
         }
 
         return $query;
@@ -39,14 +39,15 @@ class BookFilter
         $direction = str_starts_with($value, '-') ? 'desc' : 'asc';
         $column = ltrim($value, '-');
 
-        $query->orderBy($column, $direction)->oldest('id'); // oldest для тестов, в прод нужно latest писать.
+        $query->orderBy($column, $direction)->oldest('books.id'); // oldest для тестов, в прод нужно latest писать.
     }
 
     // Фильтрация по:
+
     // Автору
     protected function authorId(Builder $query, string|int $value): void
     {
-        $query->where('author_id', (int) $value);
+        $query->where('books.author_id', (int) $value);
     }
 
     // Жанру
@@ -60,24 +61,48 @@ class BookFilter
     // Году от
     protected function yearFrom(Builder $query, int|string $value): void
     {
-        $query->where('year', '>=', (int) $value);
+        $query->where('books.year', '>=', (int) $value);
     }
 
     // Году до
     protected function yearTo(Builder $query, int|string $value): void
     {
-        $query->where('year', '<=', (int) $value);
+        $query->where('books.year', '<=', (int) $value);
     }
 
     // Цена от
     protected function priceFrom(Builder $query, int|float|string $value): void
     {
-        $query->where('price', '>=', (float) $value);
+        $query->where('books.price', '>=', (float) $value);
     }
 
     // Цена до
     protected function priceTo(Builder $query, int|float|string $value): void
     {
-        $query->where('price', '<=', (float) $value);
+        $query->where('books.price', '<=', (float) $value);
+    }
+
+    // Издательству
+    protected function publisherId(Builder $query, int|string $value): void
+    {
+        $query->where('books.publisher_id', (int) $value);
+    }
+
+    // Типу обложки
+    protected function coverType(Builder $query, string $value): void
+    {
+        $query->where('books.cover_type', $value);
+    }
+
+    // Языку
+    protected function language(Builder $query, string $value): void
+    {
+        $query->where('books.language', $value);
+    }
+
+    // Возрастному ограничению
+    protected function ageRating(Builder $query, string $value): void
+    {
+        $query->where('books.age_rating', $value);
     }
 }
