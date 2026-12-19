@@ -19,11 +19,6 @@ class BookFacetService
         'en' => 'Английский',
     ];
 
-    public function __construct(
-        private readonly BookFilter $bookFilter,
-    ) {
-    }
-
     public function getFacets(array $filters): array
     {
         return [

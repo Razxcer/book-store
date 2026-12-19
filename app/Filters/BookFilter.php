@@ -54,7 +54,7 @@ class BookFilter
     protected function genreId(Builder $query, int|string $value): void
     {
         $query->whereHas('genres', function (Builder $q) use ($value): void {
-            $q->where('books.genres.id', (int) $value);
+            $q->where('genres.id', (int) $value);
         });
     }
 
