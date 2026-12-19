@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Author;
 use App\Models\Book;
+use App\Models\Publisher;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -24,7 +25,11 @@ class BookFactory extends Factory
             'year' => fake('ru_RU')->year(),
             'price' => fake('ru_RU')->randomFloat(2, 300, 7000),
             'discount' => fake('ru_RU')->numberBetween(5, 55),
+            'cover_type' => fake('ru_RU')->randomElement(['hard', 'soft']),
+            'language' => fake('ru_RU')->randomElement(['ru', 'en']),
+            'age_rating' => fake('ru_RU')->randomElement(['0+', '6+', '12+', '16+', '18+']),
             'author_id' => Author::factory(),
+            'publisher_id' => Publisher::factory(),
         ];
     }
 

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Author;
 use App\Models\Book;
 use App\Models\Genre;
+use App\Models\Publisher;
 use App\Models\Review;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -28,14 +29,16 @@ class DatabaseSeeder extends Seeder
         $chunkSize = 2000;
         $now = now()->toDateTimeString();
 
-        // Жанры, Авторы, Пользователи
+        // Жанры, Авторы, Пользователи, Издательства
         $genres = Genre::factory(10)->create();
         $authors = Author::factory($authorsCount)->create();
         $users = User::factory($usersCount)->create();
+        $pubs = Publisher::factory(50)->create();
 
         $authorIds = $authors->pluck('id')->all();
         $genreIds = $genres->pluck('id')->all();
         $userIds = $users->pluck('id')->all();
+        $pubIds = $pubs->pluck('id')->all();
         $flippedGenreIds = array_flip($genreIds);
 
         // Создание книг по 2000
@@ -45,6 +48,7 @@ class DatabaseSeeder extends Seeder
             $booksData = Book::factory($count)
                 ->make([
                     'author_id' => fn() => $authorIds[array_rand($authorIds)],
+                    'publisher_id' => fn() => $pubIds[array_rand($pubIds)],
                     'created_at' => $now,
                     'updated_at' => $now,
                 ])

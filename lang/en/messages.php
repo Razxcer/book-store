@@ -11,4 +11,5 @@ return [
     'vote_review' => 'Thank you for your feedback!',
     'anonymous_user' => 'Anonymous buyer',
     'deleted_user' => 'Deleted user',
+    'without_publisher' => 'Without a publisher',
 ];
