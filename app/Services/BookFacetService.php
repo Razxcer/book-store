@@ -74,6 +74,7 @@ class BookFacetService
             )
             ->groupBy('authors.id', 'authors.first_name', 'authors.second_name')
             ->orderBy('authors.second_name')
+            ->toBase()
             ->get();
 
         return [
@@ -94,6 +95,7 @@ class BookFacetService
             ->select('publishers.id as value', 'publishers.name as title', DB::raw('COUNT(books.id) as count'))
             ->groupBy('publishers.id', 'publishers.name')
             ->orderBy('publishers.name')
+            ->toBase()
             ->get();
 
         return [
@@ -114,6 +116,7 @@ class BookFacetService
             ->select("books.{$column} as value", DB::raw('COUNT(*) as count'))
             ->groupBy("books.{$column}")
             ->orderBy("books.{$column}")
+            ->toBase()
             ->get();
 
         return [

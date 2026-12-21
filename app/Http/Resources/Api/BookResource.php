@@ -33,6 +33,8 @@ class BookResource extends JsonResource
             'author' => AuthorResource::make($this->whenLoaded('author')),
             'genres' => GenreResource::collection($this->whenLoaded('genres')),
             'is_favorite' => $this->whenHas('is_favorite', fn($value) => (bool) $value),
+            'reviews_count' => $this->whenCounted('reviews'),
+            'reviews_avg_rating' => $this->whenAggregated('reviews', 'rating', 'avg', fn($value) => round((float) $value, 1)),
             'created_at' => $this->created_at?->toIso8601String(),
         ];
     }

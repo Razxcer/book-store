@@ -25,7 +25,14 @@ class GetBooksRequest extends FormRequest
     {
         return [
             'sort' => ['sometimes', 'nullable', 'string',
-                Rule::in(['created_at', '-created_at', 'price', '-price', 'year', '-year'])],
+                Rule::in([
+                    'created_at', '-created_at',
+                    'price', '-price',
+                    'year', '-year',
+                    'popular', '-popular',
+                    'rating', '-rating',
+                    'reviews_count', '-reviews_count',
+                ])],
             'author_id' => ['sometimes', 'nullable', 'integer', 'exists:authors,id'],
             'publisher_id' => ['sometimes', 'nullable', 'integer', 'exists:publishers,id'],
             'genre_id' => ['sometimes', 'nullable', 'integer', 'exists:genres,id'],

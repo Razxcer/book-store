@@ -39,7 +39,26 @@ class BookFilter
         $direction = str_starts_with($value, '-') ? 'desc' : 'asc';
         $column = ltrim($value, '-');
 
-        $query->orderBy($column, $direction)->oldest('books.id'); // oldest для тестов, в прод нужно latest писать.
+        match ($column) {
+            'popular' => $query
+                ->withCount('favoritesByUsers')
+                ->orderBy('favorited_by_users_count', $direction)
+                ->latest('books.id'),
+
+            'reviews_count' => $query
+                ->withCount('reviews')
+                ->orderBy('reviews_count', $direction)
+                ->latest('books.id'),
+
+            'rating' => $query
+                ->withAvg('reviews', 'rating')
+                ->orderByRaw("reviews_avg_rating {$direction} NULLS LAST")
+                ->latest('books.id'),
+
+            default => $query
+                ->orderBy("books.{$column}", $direction)
+                ->latest('books.id'),
+        };
     }
 
     // Фильтрация по:
